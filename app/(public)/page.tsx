@@ -8,8 +8,8 @@ export default async function Home() {
   if (await obtenerUsuario()) redirect("/vehiculos");
   return (
     <main id="contenido" className="mx-auto max-w-2xl space-y-8">
-      <div className="space-y-4">
-        <h1 className="text-3xl font-bold tracking-tight">
+      <div className="dark space-y-4 rounded-xl bg-card p-6 text-card-foreground sm:p-8">
+        <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
           Tu vehículo, más cerca del taller
         </h1>
         <p className="text-muted-foreground">

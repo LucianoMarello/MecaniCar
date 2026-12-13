@@ -115,6 +115,8 @@ Después de tocar `prisma/schema.prisma`, siempre generar una migración. Nunca 
 
 - Solo Tailwind. Nada de CSS suelto ni estilos inline salvo valores calculados en runtime.
 - Los componentes de UI base salen de shadcn/ui y se editan en `components/ui/`.
+- Los colores salen de las variables de `app/globals.css` (`bg-exito`, `text-muted-foreground`). En las pantallas no se usan colores sueltos de Tailwind (`bg-green-100`).
+- Un estado se muestra siempre con `EstadoTrabajo`, y un mensaje con `Alert`: `exito` si salió bien, `aviso` si salió pero falta un paso (9.4) y `destructive` si falló. El color nunca va sin texto.
 
 ### Git
 

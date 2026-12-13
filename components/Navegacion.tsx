@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { signOut, type UsuarioSesion } from "@/lib/auth";
 import { nombreRol } from "@/lib/presentacion";
 import { EnlaceNavegacion } from "@/components/EnlaceNavegacion";
+import { Marca } from "@/components/Marca";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -12,21 +12,16 @@ async function cerrarSesion() {
 
 export function Navegacion({ usuario }: { usuario: UsuarioSesion }) {
   return (
-    <header className="bg-card text-card-foreground shadow-sm">
+    <header className="dark border-b-4 border-primary bg-card text-card-foreground">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:block focus:p-4 focus:outline-2 focus:outline-foreground"
       >
         Saltar al contenido
       </a>
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-5 sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 pt-5 pb-3 sm:px-6">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-4">
-          <Link
-            href="/vehiculos"
-            className="text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-          >
-            MecaniCar
-          </Link>
+          <Marca href="/vehiculos" />
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
             <p className="min-w-0 break-words [overflow-wrap:anywhere]">
               {usuario.nombre}
@@ -42,7 +37,7 @@ export function Navegacion({ usuario }: { usuario: UsuarioSesion }) {
             </form>
           </div>
         </div>
-        <nav aria-label="Navegación principal" className="flex flex-wrap gap-3">
+        <nav aria-label="Navegación principal" className="-ml-2.5 flex flex-wrap gap-1">
           <EnlaceNavegacion href="/vehiculos">
             {usuario.rol === "CLIENTE" ? "Mis vehículos" : "Vehículos del taller"}
           </EnlaceNavegacion>

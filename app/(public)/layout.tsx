@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { Marca } from "@/components/Marca";
 
 export default function LayoutPublico({ children }: { children: ReactNode }) {
   return (
@@ -10,15 +10,12 @@ export default function LayoutPublico({ children }: { children: ReactNode }) {
       >
         Saltar al contenido
       </a>
-      <header className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-        <Link
-          href="/"
-          className="text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-        >
-          MecaniCar
-        </Link>
+      <header className="dark border-b-4 border-primary bg-card text-card-foreground">
+        <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
+          <Marca href="/" />
+        </div>
       </header>
-      <div className="mx-auto w-full min-w-0 max-w-5xl px-4 py-6 sm:px-6">
+      <div className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 sm:px-6">
         {children}
       </div>
       <footer className="mx-auto max-w-5xl px-4 py-8 text-sm text-muted-foreground sm:px-6">

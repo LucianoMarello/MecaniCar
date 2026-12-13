@@ -36,7 +36,7 @@ export default async function DetalleOrden({ params, searchParams }: Props) {
         volver={{ href: "/ordenes-trabajo", texto: "Órdenes de trabajo" }}
       />
       {avisoPendiente && usuario.rol !== "CLIENTE" && (
-        <Alert variant="destructive" className="mb-6">
+        <Alert variant="aviso" className="mb-6">
           <AlertTitle>La reparación se finalizó, pero el aviso no pudo enviarse</AlertTitle>
           <AlertDescription>
             Avisale al cliente por otro medio que su vehículo está listo para retirar.

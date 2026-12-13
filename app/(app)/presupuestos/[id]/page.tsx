@@ -1,3 +1,4 @@
+import { CircleCheckIcon, CircleXIcon } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { EncabezadoPagina } from "@/components/EncabezadoPagina";
@@ -33,17 +34,22 @@ export default async function DetallePresupuesto({ params, searchParams }: { par
   return (
     <main id="contenido">
       <EncabezadoPagina titulo={`Presupuesto · ${presupuesto.ordenTrabajo.vehiculo.patente}`} descripcion="Revisá los servicios, los precios aplicados, el total y el estado." volver={{ href: "/presupuestos", texto: "Presupuestos" }} />
-      {query.aviso === "pendiente" && esTaller && <Alert variant="destructive"><AlertTitle>El presupuesto se guardó, pero el aviso no pudo enviarse</AlertTitle><AlertDescription>Avisale al cliente por otro medio que tiene un presupuesto pendiente de revisión.</AlertDescription></Alert>}
+      {query.aviso === "pendiente" && esTaller && <Alert variant="aviso" className="mb-6"><AlertTitle>El presupuesto se guardó, pero el aviso no pudo enviarse</AlertTitle><AlertDescription>Avisale al cliente por otro medio que tiene un presupuesto pendiente de revisión.</AlertDescription></Alert>}
       {!esTaller && presupuesto.estado === "APROBADO" && (
-        <p role="status" className="mb-4 rounded-md border p-4">
-          Presupuesto aprobado. El taller ya puede avanzar con la reparación.
-        </p>
+        <Alert variant="exito" role="status" className="mb-6">
+          <CircleCheckIcon aria-hidden="true" />
+          <AlertTitle>Presupuesto aprobado</AlertTitle>
+          <AlertDescription>El taller ya puede avanzar con la reparación.</AlertDescription>
+        </Alert>
       )}
       {!esTaller && presupuesto.estado === "RECHAZADO" && (
-        <p role="status" className="mb-4 rounded-md border p-4">
-          Presupuesto rechazado. El taller deberá actualizarlo para que puedas
-          revisarlo nuevamente.
-        </p>
+        <Alert variant="destructive" role="status" className="mb-6">
+          <CircleXIcon aria-hidden="true" />
+          <AlertTitle>Presupuesto rechazado</AlertTitle>
+          <AlertDescription>
+            El taller deberá actualizarlo para que puedas revisarlo nuevamente.
+          </AlertDescription>
+        </Alert>
       )}
       <section className="space-y-5 rounded-lg border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><EstadoTrabajo estado={presupuesto.estado} /><span>Creado {formatearFecha(presupuesto.fechaCreacion)}</span></div>
