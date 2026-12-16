@@ -233,6 +233,16 @@ export default async function Sistema() {
             El contenido de esta guía no representa operaciones reales.
           </AlertDescription>
         </Alert>
+        <Alert variant="exito">
+          <AlertTitle>Operación realizada</AlertTitle>
+          <AlertDescription>Verde: lo que se pidió salió bien.</AlertDescription>
+        </Alert>
+        <Alert variant="aviso">
+          <AlertTitle>Se guardó, pero falta un paso</AlertTitle>
+          <AlertDescription>
+            Ámbar: por ejemplo, cuando el correo al cliente no pudo enviarse.
+          </AlertDescription>
+        </Alert>
         <MensajeError />
       </section>
       <section className="space-y-4" aria-labelledby="carga-listado">

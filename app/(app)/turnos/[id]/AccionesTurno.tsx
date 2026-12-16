@@ -76,13 +76,17 @@ export function AccionesTurno({
           pantalla no lo anunciarían. */}
       <p
         role="status"
-        className={exito ? "flex items-center gap-2 text-sm font-medium" : "sr-only"}
+        className={
+          exito
+            ? "flex items-center gap-2 rounded-lg border border-exito-foreground/25 bg-exito px-4 py-3 text-sm font-medium text-exito-foreground"
+            : "sr-only"
+        }
       >
         {exito && <CircleCheckIcon aria-hidden="true" className="size-4 shrink-0" />}
         {exito}
       </p>
       {confirmacion.aviso && (
-        <Alert variant="destructive">
+        <Alert variant="aviso">
           <AlertTitle>El turno se confirmó, pero el aviso no pudo enviarse</AlertTitle>
           <AlertDescription>{confirmacion.aviso}</AlertDescription>
         </Alert>

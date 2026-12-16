@@ -72,7 +72,7 @@ export function FormularioServicios({
         </Alert>
       )}
       {estado.aviso && (
-        <Alert variant="destructive">
+        <Alert variant="aviso">
           <AlertTitle>
             El presupuesto se guardó, pero el aviso no pudo enviarse
           </AlertTitle>
@@ -85,9 +85,10 @@ export function FormularioServicios({
       <ul className="space-y-2">
         {servicios.map((servicio) => (
           <li key={servicio.id}>
-            <label className="flex gap-3 rounded-md border p-3">
+            <label className="flex gap-3 rounded-md border bg-card p-3">
               <input
                 type="checkbox"
+                className="accent-primary"
                 checked={seleccionados.has(servicio.id)}
                 onChange={(evento) => {
                   const checked = evento.currentTarget.checked;
